@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Interaktif: Mengenali Minat, Bakat, & Potensi Diri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Pola titik-titik halus khas poster infografis */
+        .bg-infographic-grid {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+            background-size: 20px 20px;
+        }
+
+        /* Animasi denyut pada tombol hotspot agar user tahu bisa diklik */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(99, 102, 241, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+        }
+        .hotspot-pulse {
+            animation: pulseRing 2s infinite;
+        }
+
+        /* Animasi garis penghubung SVG */
+        .dash-flow {
+            stroke-dasharray: 8;
+            animation: dashMove 20s linear infinite;
+        }
+        @keyframes dashMove {
+            to { stroke-dashoffset: -200; }
+        }
+
+        /* Transisi Modal */
+        .modal-enter {
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.92) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-infographic-grid text-slate-800 antialiased min-h-screen flex flex-col justify-center p-3 sm:p-6">
+
+    <!-- KANVAS UTAMA INFOGRAFIS (Single Poster Frame untuk Google Sites) -->
+    <main class="max-w-5xl w-full mx-auto bg-white rounded-[2rem] shadow-2xl border-4 border-slate-900 overflow-hidden relative">
+        
+        <!-- HEADER POSTER INFOGRAFIS -->
+        <div class="bg-slate-900 text-white px-6 py-6 sm:px-10 sm:py-8 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider mb-2">
+                        <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> Infografis Interaktif • Klik Simpul untuk Materi
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        PETA MENGENALI <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-300 to-indigo-300">MINAT, BAKAT & POTENSI DIRI</span>
+                    </h1>
+                </div>
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl px-4 py-3 text-xs text-slate-300 max-w-xs shrink-0">
+                    <span class="font-bold text-white block mb-0.5">💡 Petunjuk Penggunaan:</span>
+                    Tekan tombol atau kartu berwarna di bawah untuk membuka ringkasan materi & contohnya.
+                </div>
+            </div>
+        </div>
+
+        <!-- BODY INFOGRAFIS VISUAL -->
+        <div class="p-5 sm:p-8 lg:p-10 space-y-8">
+
+            <!-- ZONA 1: DIAGRAM VENN / 3 PILAR UTAMA (KLIK UNTUK BUKA MATERI) -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <span class="font-display font-extrabold text-xs sm:text-sm uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-slate-900 text-white inline-flex items-center justify-center text-xs">1</span>
+                        Tiga Komponen Utama (Klik untuk Bedah Materi)
+                    </span>
+                    <span class="text-xs font-semibold text-indigo-600 hidden sm:inline">👆 Ketuk salah satu lingkaran</span>
+                </div>
+
+                <!-- Visual 3 Node Terhubung -->
+                <div class="relative grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+                    
+                    <!-- NODE 1: MINAT -->
+                    <button onclick="openTopic('minat')" class="group relative text-left bg-gradient-to-b from-rose-50 to-white hover:from-rose-100/80 border-2 border-rose-500 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl focus:outline-none">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-rose-500 text-white flex items-center justify-center shadow-lg shadow-rose-500/30 group-hover:scale-110 transition-transform">
+                                <i data-lucide="heart" class="w-7 h-7"></i>
+                            </div>
+                            <span class="hotspot-pulse w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-md">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-rose-600 mb-1">Komponen 01 • Hati</div>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-2">MINAT</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium mb-4">
+                            "Apa yang <strong>paling kamu sukai</strong> dan bikin lupa waktu?"
+                        </p>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-100/80 px-3 py-1.5 rounded-xl group-hover:bg-rose-600 group-hover:text-white transition-colors">
+                            <span>Buka Materi Minat</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </button>
+
+                    <!-- NODE 2: BAKAT -->
+                    <button onclick="openTopic('bakat')" class="group relative text-left bg-gradient-to-b from-amber-50 to-white hover:from-amber-100/80 border-2 border-amber-500 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl focus:outline-none">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/30 group-hover:scale-110 transition-transform">
+                                <i data-lucide="zap" class="w-7 h-7"></i>
+                            </div>
+                            <span class="hotspot-pulse w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center shadow-md">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600 mb-1">Komponen 02 • Bawaan</div>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-2">BAKAT</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium mb-4">
+                            "Apa yang <strong>paling cepat kamu kuasai</strong> secara alami?"
+                        </p>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-100/80 px-3 py-1.5 rounded-xl group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                            <span>Buka Materi Bakat</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </button>
+
+                    <!-- NODE 3: POTENSI DIRI -->
+                    <button onclick="openTopic('potensi')" class="group relative text-left bg-gradient-to-b from-emerald-50 to-white hover:from-emerald-100/80 border-2 border-emerald-500 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl focus:outline-none">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/30 group-hover:scale-110 transition-transform">
+                                <i data-lucide="sprout" class="w-7 h-7"></i>
+                            </div>
+                            <span class="hotspot-pulse w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-md">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 mb-1">Komponen 03 • Masa Depan</div>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-2">POTENSI DIRI</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium mb-4">
+                            "Kekuatan puncak hasil <strong>sinergi minat, bakat & latihan</strong>."
+                        </p>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-100/80 px-3 py-1.5 rounded-xl group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <span>Buka Materi Potensi</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- GARIS PEMISAH VISUAL DENGAN IKON FORMULA -->
+            <div class="relative flex items-center justify-center py-2">
+                <div class="border-t-2 border-dashed border-slate-300 w-full"></div>
+                <button onclick="openTopic('formula')" class="absolute bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition transform hover:scale-105">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                    <span>RUMUS: MINAT + BAKAT + LATIHAN = PRESTASI (Klik Detail)</span>
+                </button>
+            </div>
+
+            <!-- ZONA 2: ALUR & CARA MENGENALI DIRI (INFOGRAFIS PATHWAY) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Kolom Kiri: 4 Cara Mengenali Diri (Clickable Pills) -->
+                <div class="lg:col-span-7 bg-slate-50 border-2 border-slate-200 rounded-3xl p-5 sm:p-6">
+                    <span class="font-display font-extrabold text-xs uppercase tracking-widest text-slate-400 flex items-center gap-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-slate-900 text-white inline-flex items-center justify-center text-xs">2</span>
+                        4 Langkah Mengenali Potensi (Klik Setiap Langkah)
+                    </span>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="openTopic('step1')" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-left transition group shadow-sm">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-display font-extrabold text-sm flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition">01</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-display font-bold text-sm text-slate-900 truncate">Eksplorasi Aktivitas</div>
+                                <div class="text-[11px] text-slate-500 truncate">Coba hal baru di luar zona nyaman</div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+                        </button>
+
+                        <button onclick="openTopic('step2')" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-left transition group shadow-sm">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-display font-extrabold text-sm flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition">02</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-display font-bold text-sm text-slate-900 truncate">Cek "Flow State"</div>
+                                <div class="text-[11px] text-slate-500 truncate">Amati kegiatan yang bikin lupa waktu</div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+                        </button>
+
+                        <button onclick="openTopic('step3')" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-left transition group shadow-sm">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-display font-extrabold text-sm flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition">03</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-display font-bold text-sm text-slate-900 truncate">Minta Feedback</div>
+                                <div class="text-[11px] text-slate-500 truncate">Tanya pendapat guru, ortu & teman</div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+                        </button>
+
+                        <button onclick="openTopic('step4')" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-left transition group shadow-sm">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-display font-extrabold text-sm flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition">04</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-display font-bold text-sm text-slate-900 truncate">Asah & Unjuk Karya</div>
+                                <div class="text-[11px] text-slate-500 truncate">Latihan rutin & buat portofolio</div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Ragam Kecerdasan / Potensi (Clickable Tags) -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="font-display font-extrabold text-xs uppercase tracking-widest text-indigo-300 flex items-center gap-2 mb-3">
+                            <span class="w-6 h-6 rounded-full bg-indigo-500 text-white inline-flex items-center justify-center text-xs">3</span>
+                            Spektrum Bakat & Potensi
+                        </span>
+                        <p class="text-xs text-slate-300 mb-4">
+                            Setiap orang cerdas di bidang berbeda. Klik salah satu untuk melihat contoh profesi & ciri-cirinya:
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="openTopic('intel_logis')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-slate-950 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Logis-Analitis
+                            </button>
+                            <button onclick="openTopic('intel_visual')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-400 hover:text-slate-950 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i data-lucide="palette" class="w-3.5 h-3.5"></i> Visual-Kreatif
+                            </button>
+                            <button onclick="openTopic('intel_sosial')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-emerald-400 hover:text-slate-950 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i data-lucide="users" class="w-3.5 h-3.5"></i> Sosial-Empati
+                            </button>
+                            <button onclick="openTopic('intel_bahasa')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-sky-400 hover:text-slate-950 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i data-lucide="mic" class="w-3.5 h-3.5"></i> Bahasa-Komunikasi
+                            </button>
+                            <button onclick="openTopic('intel_kinestetik')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-purple-400 hover:text-slate-950 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i data-lucide="activity" class="w-3.5 h-3.5"></i> Kinestetik-Praktis
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-indigo-200">
+                        <span>📌 Klik tag di atas untuk materi lengkap</span>
+                        <span class="font-bold text-white">5 Bidang Utama</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FOOTER MINI POSTER -->
+        <div class="bg-slate-100 border-t-2 border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span class="font-semibold text-slate-700">Infografis Bimbingan & Pengembangan Diri</span>
+            <span>Siap di-embed pada Google Sites • Klik elemen mana saja untuk eksplorasi materi</span>
+        </div>
+    </main>
+
+    <!-- MODAL POP-UP MATERI (MUNCUL SAAT ELEMEN INFOGRAFIS DIKLIK) -->
+    <div id="material-modal" onclick="closeModalOnBackdrop(event)" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="modal-card" class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border-2 border-slate-900 overflow-hidden modal-enter">
+            <!-- Header Modal Dinamis -->
+            <div id="modal-header" class="p-6 text-white flex items-start justify-between gap-4 bg-indigo-600">
+                <div class="flex items-center gap-3">
+                    <div id="modal-icon-box" class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                        <i id="modal-icon" data-lucide="book-open" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span id="modal-tag" class="text-[11px] font-extrabold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">MATERI</span>
+                        <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-extrabold mt-1">Judul Materi</h3>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition shrink-0" aria-label="Tutup">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Isi Materi Modal -->
+            <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+                <p id="modal-desc" class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                    Deskripsi materi akan muncul di sini.
+                </p>
+
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+                        <i data-lucide="list-checks" class="w-4 h-4 text-indigo-600"></i> Poin Penting & Ciri-Ciri:
+                    </h4>
+                    <ul id="modal-points" class="space-y-2 text-sm text-slate-700">
+                        <!-- List poin diisi JS -->
+                    </ul>
+                </div>
+
+                <div id="modal-example-box" class="rounded-2xl p-4 bg-amber-50 border border-amber-200 text-sm text-amber-950">
+                    <div class="font-bold text-xs uppercase tracking-wider text-amber-700 mb-1 flex items-center gap-1.5">
+                        <i data-lucide="lightbulb" class="w-4 h-4"></i> Contoh Nyata:
+                    </div>
+                    <p id="modal-example" class="leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition">
+                    Mengerti & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATABASE MATERI & LOGIKA INTERAKSI -->
+    <script>
+        const materialsDB = {
+            minat: {
+                tag: "Komponen 01 • Faktor Hati",
+                title: "Apa Itu Minat (Interest)?",
+                headerBg: "bg-rose-600",
+                icon: "heart",
+                desc: "Minat adalah rasa ketertarikan, perhatian, dan kesenangan yang kuat terhadap suatu aktivitas atau bidang tertentu tanpa adanya paksaan dari luar.",
+                points: [
+                    "<strong>Sifatnya dinamis:</strong> Bisa tumbuh, berubah, dan dipelajari seiring bertambahnya pengalaman.",
+                    "<strong>Sumber motivasi internal:</strong> Membuatmu antusias dan tidak mudah bosan saat mempelajarinya.",
+                    "<strong>Indikator mudah:</strong> Perhatikan topik apa yang paling sering kamu tonton, baca, atau bicarakan di waktu luang."
+                ],
+                example: "Kamu betah berjam-jam mengedit video atau mendesain poster di HP tanpa disuruh siapa pun karena kamu memang menikmati prosesnya."
+            },
+            bakat: {
+                tag: "Komponen 02 • Faktor Bawaan",
+                title: "Apa Itu Bakat (Talent)?",
+                headerBg: "bg-amber-500",
+                icon: "zap",
+                desc: "Bakat adalah kemampuan alami atau potensi bawaan sejak lahir yang membuat seseorang mampu mempelajari suatu keterampilan jauh lebih cepat dan mudah dibanding orang lain.",
+                points: [
+                    "<strong>Sifatnya bawaan:</strong> Sudah ada sebagai modal dasar, meski tetap perlu diasah agar tidak tumpul.",
+                    "<strong>Kecepatan belajar tinggi:</strong> Cepat menangkap pola, teknik, atau logika di bidang tersebut.",
+                    "<strong>Hasil natural:</strong> Pekerjaan terlihat rapi atau menonjol meski baru berlatih sebentar."
+                ],
+                example: "Baru belajar bermain gitar beberapa hari sudah bisa menebak kunci nada lagu hanya dengan mendengarnya."
+            },
+            potensi: {
+                tag: "Komponen 03 • Kekuatan Puncak",
+                title: "Apa Itu Potensi Diri?",
+                headerBg: "bg-emerald-600",
+                icon: "sprout",
+                desc: "Potensi diri adalah keseluruhan kekuatan terpendam dalam dirimu—gabungan dari minat, bakat, kecerdasan, dan karakter—yang siap berkembang menjadi prestasi nyata.",
+                points: [
+                    "<strong>Ibarat benih pohon:</strong> Punya kekuatan besar di dalam, tapi butuh 'air' (latihan) dan 'tanah' (lingkungan) untuk tumbuh.",
+                    "<strong>Mencakup banyak aspek:</strong> Tidak hanya akademik, tapi juga kepemimpinan, kreativitas, dan empati.",
+                    "<strong>Kunci masa depan:</strong> Mengenali potensi membantu kamu memilih jurusan studi dan karier yang tepat."
+                ],
+                example: "Seseorang yang suka berbicara (minat) + pandai merangkai kata (bakat) + ikut klub debat (latihan) = Potensi menjadi Pembicara Publik / Diplomat handal."
+            },
+            formula: {
+                tag: "Rumus Pengembangan Diri",
+                title: "Sinergi Minat, Bakat & Latihan",
+                headerBg: "bg-indigo-600",
+                icon: "sparkles",
+                desc: "Punya bakat saja tidak cukup jika malas berlatih. Sebaliknya, minat yang tinggi disertai latihan konsisten sering kali mampu melampaui bakat yang tidak diasah.",
+                points: [
+                    "<strong>Minat + Bakat + Latihan = Zona Emas (Mastery):</strong> Kamu mencintai prosesnya, cepat mahir, dan menghasilkan prestasi tertinggi.",
+                    "<strong>Minat + Latihan (Tanpa Bakat Awal) = Pekerja Keras Sukses:</strong> Keterampilan tetap terbentuk lewat ketekunan.",
+                    "<strong>Bakat Tanpa Latihan = Potensi Terbuang:</strong> Kemampuan jalan di tempat dan tersalip orang lain."
+                ],
+                example: "Banyak atlet atau kreator sukses yang awalnya tidak dianggap paling berbakat, namun menang karena disiplin berlatih setiap hari."
+            },
+            step1: {
+                tag: "Langkah 01",
+                title: "Eksplorasi & Berani Mencoba",
+                headerBg: "bg-indigo-600",
+                icon: "compass",
+                desc: "Kamu tidak akan tahu apakah menyukai atau berbakat di suatu bidang jika belum pernah mencobanya secara langsung.",
+                points: [
+                    "Ikuti kegiatan ekstrakurikuler, organisasi, atau kepanitiaan di sekolah/kampus.",
+                    "Manfaatkan kursus gratis atau tutorial daring untuk mencoba skill baru.",
+                    "Jangan takut terlihat pemula; setiap ahli pernah memulai dari nol."
+                ],
+                example: "Mencoba ikut lomba karya tulis ilmiah atau menjadi panitia acara untuk menguji minat di bidang riset atau manajemen."
+            },
+            step2: {
+                tag: "Langkah 02",
+                title: "Observasi 'Flow State' Diri",
+                headerBg: "bg-indigo-600",
+                icon: "eye",
+                desc: "Flow state adalah kondisi psikologis saat kamu begitu fokus dan menikmati sebuah aktivitas hingga lupa waktu dan rasa lelah.",
+                points: [
+                    "Catat 3 aktivitas yang paling membuatmu bersemangat minggu ini.",
+                    "Perhatikan mata pelajaran atau tugas apa yang terasa paling ringan bagimu.",
+                    "Amati masalah apa yang paling sering kamu bantu selesaikan untuk temanmu."
+                ],
+                example: "Jika teman-temanmu sering meminta bantuanmu merapikan presentasi atau menjelaskan materi sulit, itu petunjuk kuat potensimu!"
+            },
+            step3: {
+                tag: "Langkah 03",
+                title: "Minta Umpan Balik (Feedback)",
+                headerBg: "bg-indigo-600",
+                icon: "message-circle",
+                desc: "Terkadang orang lain justru lebih jeli melihat kelebihan kita yang kita anggap biasa saja.",
+                points: [
+                    "Tanyakan pada orang tua, guru, atau sahabat: 'Menurutmu, apa kelebihan terbesarku?'",
+                    "Perhatikan pujian yang paling sering kamu terima sejak kecil.",
+                    "Gunakan tes minat bakat (seperti RIASEC / Holland Code) sebagai referensi tambahan."
+                ],
+                example: "Kamu merasa cara bicaramu biasa saja, tapi gurumu selalu menunjukmu menjadi moderator diskusi karena dianggap tenang dan jelas."
+            },
+            step4: {
+                tag: "Langkah 04",
+                title: "Asah Rutin & Unjuk Karya",
+                headerBg: "bg-indigo-600",
+                icon: "award",
+                desc: "Potensi harus diwujudkan menjadi bukti nyata melalui latihan terarah (deliberate practice) dan dokumentasi karya.",
+                points: [
+                    "Sisihkan waktu khusus (misal 30 menit/hari) untuk melatih satu keterampilan utama.",
+                    "Bergabung dengan komunitas yang memiliki minat serupa agar tetap termotivasi.",
+                    "Kumpulkan hasil karyamu dalam bentuk portofolio digital (misal di Google Sites)."
+                ],
+                example: "Membuat kumpulan tulisan di blog, galeri desain, atau dokumentasi proyek sosial yang pernah kamu kerjakan."
+            },
+            intel_logis: {
+                tag: "Spektrum Potensi",
+                title: "Potensi Logis-Analitis",
+                headerBg: "bg-amber-600",
+                icon: "cpu",
+                desc: "Kekuatan dalam berpikir terstruktur, mengolah angka, melihat pola sebab-akibat, dan memecahkan masalah kompleks.",
+                points: [
+                    "<strong>Ciri:</strong> Suka bertanya 'mengapa', teliti, menyukai teka-teki logika, coding, atau eksperimen.",
+                    "<strong>Cara Asah:</strong> Belajar pemrograman, analisis data, catur, atau olimpiade sains."
+                ],
+                example: "Bidang Karier: Software Engineer, Data Scientist, Aktuaris, Peneliti, Insinyur, Analis Keuangan."
+            },
+            intel_visual: {
+                tag: "Spektrum Potensi",
+                title: "Potensi Visual-Kreatif",
+                headerBg: "bg-rose-600",
+                icon: "palette",
+                desc: "Kepekaan tinggi terhadap warna, bentuk, komposisi ruang, serta kemampuan menuangkan ide abstrak menjadi karya visual.",
+                points: [
+                    "<strong>Ciri:</strong> Mudah mengingat wajah/tempat, suka menggambar, mengedit foto/video, atau menata ruangan.",
+                    "<strong>Cara Asah:</strong> Pelajari software desain (Canva, Figma, Adobe), fotografi, atau sketsa."
+                ],
+                example: "Bidang Karier: Desainer UI/UX, Arsitek, Ilustrator, Sutradara, Animator, Konten Kreator."
+            },
+            intel_sosial: {
+                tag: "Spektrum Potensi",
+                title: "Potensi Sosial-Empati",
+                headerBg: "bg-emerald-600",
+                icon: "users",
+                desc: "Kemampuan memahami perasaan orang lain, membangun kerja sama tim, memediasi konflik, dan menggerakkan kelompok.",
+                points: [
+                    "<strong>Ciri:</strong> Pendengar yang baik, mudah akrab dengan orang baru, sering jadi tempat curhat atau pemimpin kelompok.",
+                    "<strong>Cara Asah:</strong> Aktif di organisasi, kegiatan relawan (volunteering), dan melatih kepemimpinan."
+                ],
+                example: "Bidang Karier: Psikolog, Konselor, Guru/Dosen, HRD, Wirausahawan, Pekerja Sosial."
+            },
+            intel_bahasa: {
+                tag: "Spektrum Potensi",
+                title: "Potensi Bahasa-Komunikasi",
+                headerBg: "bg-sky-600",
+                icon: "mic",
+                desc: "Kemahiran mengolah kata-kata secara lisan maupun tulisan untuk menjelaskan ide, meyakinkan orang lain, atau bercerita.",
+                points: [
+                    "<strong>Ciri:</strong> Suka membaca, menulis cerita/artikel, berdiskusi, presentasi, atau cepat menguasai bahasa asing.",
+                    "<strong>Cara Asah:</strong> Ikut klub debat, menulis rutin, menjadi MC acara, atau membuat podcast."
+                ],
+                example: "Bidang Karier: Jurnalis, Penulis, Pengacara, Diplomat, Public Relations, Copywriter."
+            },
+            intel_kinestetik: {
+                tag: "Spektrum Potensi",
+                title: "Potensi Kinestetik-Praktis",
+                headerBg: "bg-purple-600",
+                icon: "activity",
+                desc: "Kecerdasan dalam mengoordinasikan gerakan tubuh, keterampilan tangan, dan belajar paling cepat lewat praktik langsung.",
+                points: [
+                    "<strong>Ciri:</strong> Tidak betah duduk diam terlalu lama, tangkas berolahraga, terampil merakit alat atau membuat kerajinan.",
+                    "<strong>Cara Asah:</strong> Ikuti klub olahraga, seni tari/teater, robotika, atau kelas keterampilan tangan."
+                ],
+                example: "Bidang Karier: Atlet, Dokter Bedah, Fisioterapis, Teknisi Mesin/Robotika, Chef, Koreografer."
+            }
+        };
+
+        function openTopic(key) {
+            const data = materialsDB[key];
+            if (!data) return;
+
+            const modal = document.getElementById('material-modal');
+            const header = document.getElementById('modal-header');
+            const iconEl = document.getElementById('modal-icon');
+            
+            // Reset & set warna header
+            header.className = `p-6 text-white flex items-start justify-between gap-4 ${data.headerBg}`;
+            
+            document.getElementById('modal-tag').textContent = data.tag;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-desc').textContent = data.desc;
+            document.getElementById('modal-example').textContent = data.example;
+
+            // Render poin-poin
+            const pointsList = document.getElementById('modal-points');
+            pointsList.innerHTML = data.points.map(pt => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600 shrink-0 mt-1"></i>
+                    <span>${pt}</span>
+                </li>
+            `).join('');
+
+            // Update ikon header modal
+            iconEl.setAttribute('data-lucide', data.icon);
+
+            // Tampilkan modal dengan animasi ulang
+            const card = document.getElementById('modal-card');
+            card.classList.remove('modal-enter');
+            void card.offsetWidth;
+            card.classList.add('modal-enter');
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('material-modal').classList.add('hidden');
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'material-modal') {
+                closeModal();
+            }
+        }
+
+        // Tutup modal dengan tombol ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Render ikon awal
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
